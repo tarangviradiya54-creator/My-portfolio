@@ -29,8 +29,8 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 0.8rem 5rem;
-  background: linear-gradient(to bottom, #ffffff, #fafafa);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(90deg, #ff3366 0%, #6c5ce7 50%, #00b894 100%);
+  box-shadow: 0 4px 16px rgba(255, 51, 102, 0.2);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -39,10 +39,11 @@ a {
 .logo {
   font-size: 1.2rem;
   font-weight: 700;
+  color: #fff;
 }
 
 .logo .dot {
-  color: #ff3366;
+  color: #fff;
 }
 
 .navbar-center {
@@ -51,13 +52,14 @@ a {
 }
 
 .navbar-center a {
-  color: #333;
+  color: #fff;
   font-weight: 500;
   transition: color 0.3s ease;
 }
 
 .navbar-center a:hover {
-  color: #ff3366;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
 }
 
 .navbar-right {
@@ -74,16 +76,16 @@ a {
 }
 
 .contact-btn {
-  border: 2px solid #111;
+  border: 2px solid #fff;
   border-radius: 9999px;
   padding: 0.5rem 1.2rem;
-  color: #111;
+  color: #fff;
   transition: 0.3s ease;
 }
 
 .contact-btn:hover {
-  background: #111;
-  color: #fff;
+  background: #fff;
+  color: #ff3366;
 }
 
 /* =============================
@@ -91,14 +93,42 @@ a {
 ============================= */
 .home-section {
   text-align: center;
-  padding: 2rem 2rem;
+  padding: 5rem 2rem;
+}
+
+.profile {
+  /* gradient ring wrapper: sits behind the image and creates the colorful border */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px; /* thickness of the colored ring */
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff3366 0%, #6c5ce7 50%, #00b894 100%);
+  box-shadow: 0 6px 18px rgba(12, 12, 12, 0.12);
+  margin: 0 auto 1rem;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.profile:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(12, 12, 12, 0.18);
 }
 
 .profile-img {
+  display: block;
+  /* responsive square size, min 140px, max 250px */
+  width: clamp(140px, 22vw, 250px);
+  height: clamp(140px, 22vw, 250px);
+  object-fit: cover;
   border-radius: 50%;
-  border: 4px solid #eee;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  ;
+  /* white inner border to separate image from the colored ring */
+  border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 220ms ease;
+}
+
+.profile-img:hover {
+  transform: scale(1.02);
 }
 
 .intro h1 {
